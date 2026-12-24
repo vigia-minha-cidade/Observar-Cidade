@@ -1,0 +1,169 @@
+# Vigia do Holofote: analisa uma cidade toda semana e abre uma issue com os indícios NOVOS.
+#
+# Como usar (guia completo em https://github.com/imneli/holofote/blob/main/docs/vigia.md):
+#   1. Crie um repositório seu (de preferência privado) e salve este arquivo em
+#      .github/workflows/vigia.yml
+#   2. Troque CIDADE abaixo pela sua cidade, com a UF.
+#   3. Pronto: ele roda na hora (ao salvar o arquivo) e depois toda segunda-feira.
+#   4. Opcional: para receber os avisos no Telegram, no Discord/Slack ou por e-mail, crie os
+#      secrets do repositório (HOLOFOTE_TELEGRAM_TOKEN e HOLOFOTE_TELEGRAM_CHAT, por exemplo).
+#      Sem eles, o passo de avisos não faz nada.
+name: Vigia do Holofote
+
+on:
+  schedule:
+    - cron: "17 11 * * 1" # toda segunda-feira, 8h17 no horário de Brasília
+  workflow_dispatch: # botão "Run workflow" para rodar quando quiser
+  push: # roda também assim que você salva (ou edita) este arquivo
+    paths: [".github/workflows/vigia.yml"]
+
+permissions:
+  contents: write # guardar a última análise no repositório (dados/ultima-analise.json)
+  issues: write # abrir a issue com os indícios novos
+
+env:
+  CIDADE: "Itacaré BA" # ex.: "Uberlândia MG"
+  # "nao": só a prefeitura. "sim": os 15 órgãos municipais com mais contratações (secretarias,
+  # fundos, autarquias) e as empresas ligadas entre eles. Use "sim" em capitais como São Paulo,
+  # onde cada secretaria publica com CNPJ próprio.
+  CIDADE_INTEIRA: "nao"
+  DIAS: "90" # analisa os contratos dos últimos N dias
+  # Avisos (Telegram, webhook, e-mail): "sim" manda um "nada de novo" nas semanas sem
+  # indício novo, para você saber que o vigia rodou. "nao": só avisa quando há novidade.
+  AVISO_SEMANAL: "nao"
+  WEBHOOK_FORMATO: "discord" # com o secret HOLOFOTE_WEBHOOK_URL: discord, slack ou json
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v7
+
+      # Guarda entre uma semana e outra as consultas à Receita e a base de contratos de cada
+      # órgão: as próximas rodadas só pedem ao PNCP o que mudou e ficam bem mais rápidas.
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/holofote
+          key: holofote-${{ github.run_id }}
+          restore-keys: holofote-
+
+      # Vários vigias agendados para a mesma segunda-feira, saindo dos mesmos IPs do GitHub,
+      # levam HTTP 429 do PNCP juntos. Esperar alguns minutos ao acaso espalha as rodadas.
+      - name: Espera um pouco (só nas rodadas agendadas)
+        if: github.event_name == 'schedule'
+        run: sleep $((RANDOM % 600))
+
+      - name: Roda o radar e compara com a semana anterior
+        run: |
+          mkdir -p dados
+          comparar=()
+          if [ -f dados/ultima-analise.json ]; then
+            comparar=(--novos-desde dados/ultima-analise.json)
+          fi
+          if [ "$CIDADE_INTEIRA" = "sim" ]; then
+            analise=(rede --municipios "$CIDADE" --cidade-inteira)
+          else
+            analise=(radar --municipio "$CIDADE")
+          fi
+          uvx --from 'holofote>=0.3' holofote "${analise[@]}" \
+            --de "$(date -d "-$DIAS days" +%F)" --ate "$(date +%F)" \
+            "${comparar[@]}" --json --markdown resumo.md --html relatorio.html \
+            > analise.json
+
+      # Salva o cache mesmo se um passo seguinte falhar: numa capital, a 1ª análise leva ~20 min.
+      - name: Guarda o cache das consultas
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/holofote
+          key: holofote-${{ github.run_id }}
+
+      - name: Atualiza a vitrine pública (só números, sem nomes)
+        run: |
+          titulo="${CIDADE% *} (${CIDADE##* })"
+          uvx --from 'holofote>=0.3' holofote vitrine analise.json --titulo "$titulo" \
+            --historico dados/historico.jsonl --html vitrine/index.html
+
+      - name: Guarda o relatório completo (HTML) na execução
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-${{ github.run_number }}
+          path: relatorio.html
+
+      - name: Abre uma issue se houver indícios novos
+        id: issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          novos=$(jq 'if .novos then (.novos | length)
+            elif .relatorios then ([.relatorios[].alertas[]] | length) + (.alertas_rede | length)
+            else (.alertas | length) end' analise.json)
+          primeira=$(jq '.novos == null' analise.json)
+          if [ "$novos" -gt 0 ]; then
+            if [ "$primeira" = "true" ]; then
+              titulo="🔦 Primeira análise de $CIDADE: $novos indício(s)"
+            else
+              titulo="🔦 $novos indício(s) novo(s) em $CIDADE"
+            fi
+            {
+              cat resumo.md
+              echo
+              echo "📄 Relatório completo (HTML): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            } > corpo.md
+            url=$(gh issue create --title "$titulo ($(date +%d/%m/%Y))" --body-file corpo.md)
+            echo "url=$url" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nenhum indício novo nesta semana."
+          fi
+
+      - name: Guarda esta análise para a comparação da próxima semana
+        run: |
+          mv analise.json dados/ultima-analise.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/ultima-analise.json dados/historico.jsonl vitrine/index.html
+          git commit -m "Análise de $(date +%d/%m/%Y)" || echo "Nada mudou."
+          git push
+
+      # Depois de guardar a análise: se o envio falhar, a execução fica vermelha, mas a
+      # comparação da próxima semana não se perde. Cada canal só roda se os seus secrets
+      # existirem; os secrets ficam só neste passo, não no resto do workflow.
+      - name: Avisa no Telegram, webhook ou e-mail (se configurado)
+        env:
+          HOLOFOTE_TELEGRAM_TOKEN: ${{ secrets.HOLOFOTE_TELEGRAM_TOKEN }}
+          HOLOFOTE_TELEGRAM_CHAT: ${{ secrets.HOLOFOTE_TELEGRAM_CHAT }}
+          HOLOFOTE_WEBHOOK_URL: ${{ secrets.HOLOFOTE_WEBHOOK_URL }}
+          HOLOFOTE_SMTP_HOST: ${{ secrets.HOLOFOTE_SMTP_HOST }}
+          HOLOFOTE_SMTP_PORTA: ${{ secrets.HOLOFOTE_SMTP_PORTA }}
+          HOLOFOTE_SMTP_USUARIO: ${{ secrets.HOLOFOTE_SMTP_USUARIO }}
+          HOLOFOTE_SMTP_SENHA: ${{ secrets.HOLOFOTE_SMTP_SENHA }}
+          HOLOFOTE_EMAIL_PARA: ${{ secrets.HOLOFOTE_EMAIL_PARA }}
+          LINK: ${{ steps.issue.outputs.url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+        run: |
+          canais=()
+          if [ -n "$HOLOFOTE_TELEGRAM_TOKEN" ] && [ -n "$HOLOFOTE_TELEGRAM_CHAT" ]; then
+            canais+=(--telegram)
+          fi
+          if [ -n "$HOLOFOTE_WEBHOOK_URL" ]; then
+            canais+=(--webhook --formato "$WEBHOOK_FORMATO")
+          fi
+          if [ -n "$HOLOFOTE_SMTP_HOST" ] && [ -n "$HOLOFOTE_EMAIL_PARA" ]; then
+            canais+=(--email)
+          fi
+          if [ ${#canais[@]} -eq 0 ]; then
+            echo "Nenhum aviso configurado (veja 'Receber avisos' em docs/vigia.md)."
+            exit 0
+          fi
+          sempre=()
+          if [ "$AVISO_SEMANAL" = "sim" ]; then
+            sempre=(--sempre)
+          fi
+          uvx --from 'holofote>=0.5' holofote avisar dados/ultima-analise.json "${canais[@]}" \
+            "${sempre[@]}" --titulo "${CIDADE% *} (${CIDADE##* })" --link "$LINK"
