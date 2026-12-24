@@ -1,0 +1,483 @@
+{
+  "orgao_cnpj": "13846902000195",
+  "orgao_nome": "MUNICIPIO DE ITACARE",
+  "data_inicial": "2026-09-25",
+  "data_final": "2026-12-24",
+  "total_contratos": 67,
+  "valor_total": 8790268.330599999,
+  "alertas": [
+    {
+      "regra": "capital_incompativel",
+      "severidade": "alta",
+      "titulo": "Contratos 104x maiores que o capital social",
+      "descricao": "CAROLINE GUIMARAES MARTINS LTDA declara capital social de R$ 8.000,00 e recebeu R$ 831.010,32 em contratos.",
+      "contratos": [
+        "13846902000195-2-000354/2026"
+      ],
+      "fornecedores": [
+        "66050050000191"
+      ],
+      "evidencias": {
+        "cnpj": "66050050000191",
+        "capital_social": 8000.0,
+        "valor_total": 831010.32,
+        "razao": 103.9
+      }
+    },
+    {
+      "regra": "mei_acima_do_limite",
+      "severidade": "alta",
+      "titulo": "MEI com R$ 975.540,00 em contratos em 2026",
+      "descricao": "66.138.855 ANNA BEATRIZ REIS DOS REIS é MEI, cujo faturamento anual máximo é R$ 81.000,00, mas assinou 1 contrato(s) somando R$ 975.540,00 só com este órgão em 2026.",
+      "contratos": [
+        "13846902000195-2-000302/2026"
+      ],
+      "fornecedores": [
+        "66138855000191"
+      ],
+      "evidencias": {
+        "cnpj": "66138855000191",
+        "ano": 2026,
+        "valor_total": 975540.0
+      }
+    },
+    {
+      "regra": "mei_acima_do_limite",
+      "severidade": "alta",
+      "titulo": "MEI com R$ 1.202.540,00 em contratos em 2026",
+      "descricao": "68.081.230 LILALIZ DOS SANTOS SILVA é MEI, cujo faturamento anual máximo é R$ 81.000,00, mas assinou 1 contrato(s) somando R$ 1.202.540,00 só com este órgão em 2026.",
+      "contratos": [
+        "13846902000195-2-000345/2026"
+      ],
+      "fornecedores": [
+        "68081230000166"
+      ],
+      "evidencias": {
+        "cnpj": "68081230000166",
+        "ano": 2026,
+        "valor_total": 1202540.0
+      }
+    },
+    {
+      "regra": "mei_acima_do_limite",
+      "severidade": "alta",
+      "titulo": "MEI com R$ 432.540,00 em contratos em 2026",
+      "descricao": "66.706.067 IANCA BRENDA LIMA GARCIA é MEI, cujo faturamento anual máximo é R$ 81.000,00, mas assinou 1 contrato(s) somando R$ 432.540,00 só com este órgão em 2026.",
+      "contratos": [
+        "13846902000195-2-000346/2026"
+      ],
+      "fornecedores": [
+        "66706067000154"
+      ],
+      "evidencias": {
+        "cnpj": "66706067000154",
+        "ano": 2026,
+        "valor_total": 432540.0
+      }
+    },
+    {
+      "regra": "empresa_recente",
+      "severidade": "media",
+      "titulo": "Empresa com 175 dias de existência ao ser contratada",
+      "descricao": "XAVIER MEDICINA E SAUDE LTDA foi aberta em 18/06/2026 e assinou 1 contrato(s) somando R$ 134.395,20 em menos de 180 dias.",
+      "contratos": [
+        "13846902000195-2-000341/2026"
+      ],
+      "fornecedores": [
+        "67592651000199"
+      ],
+      "evidencias": {
+        "cnpj": "67592651000199",
+        "mei": false,
+        "data_abertura": "2026-06-18",
+        "dias_ate_contrato": 175,
+        "valor_total": 134395.2
+      }
+    },
+    {
+      "regra": "empresa_recente",
+      "severidade": "media",
+      "titulo": "Empresa com 64 dias de existência ao ser contratada",
+      "descricao": "DELUNNA SERVICOS BIOMEDICOS LTDA foi aberta em 08/09/2026 e assinou 1 contrato(s) somando R$ 46.992,00 em menos de 180 dias.",
+      "contratos": [
+        "13846902000195-2-000343/2026"
+      ],
+      "fornecedores": [
+        "69106226000178"
+      ],
+      "evidencias": {
+        "cnpj": "69106226000178",
+        "mei": false,
+        "data_abertura": "2026-09-08",
+        "dias_ate_contrato": 64,
+        "valor_total": 46992.0
+      }
+    },
+    {
+      "regra": "mei_acima_do_limite",
+      "severidade": "media",
+      "titulo": "MEI com R$ 81.936,00 em contratos em 2026",
+      "descricao": "39.355.978 EDSON MARTINS DOS SANTOS é MEI, cujo faturamento anual máximo é R$ 81.000,00, mas assinou 1 contrato(s) somando R$ 81.936,00 só com este órgão em 2026.",
+      "contratos": [
+        "13846902000195-2-000304/2026"
+      ],
+      "fornecedores": [
+        "39355978000101"
+      ],
+      "evidencias": {
+        "cnpj": "39355978000101",
+        "ano": 2026,
+        "valor_total": 81936.0
+      }
+    },
+    {
+      "regra": "mei_acima_do_limite",
+      "severidade": "media",
+      "titulo": "MEI com R$ 81.936,00 em contratos em 2026",
+      "descricao": "68.572.165 GENISCLEI LAGE DO BOMFIM é MEI, cujo faturamento anual máximo é R$ 81.000,00, mas assinou 1 contrato(s) somando R$ 81.936,00 só com este órgão em 2026.",
+      "contratos": [
+        "13846902000195-2-000305/2026"
+      ],
+      "fornecedores": [
+        "68572165000171"
+      ],
+      "evidencias": {
+        "cnpj": "68572165000171",
+        "ano": 2026,
+        "valor_total": 81936.0
+      }
+    },
+    {
+      "regra": "valor_atipico",
+      "severidade": "media",
+      "titulo": "Valor 16x acima do típico",
+      "descricao": "Contrato de R$ 975.540,00 com 66.138.855 ANNA BEATRIZ REIS DOS REIS na categoria 'Compras', cujo valor típico (mediana) é R$ 62.664,08. Objeto: CONTRATACAO DE EMPRESA ESPECIALIZADA PARA FUTURA E EVENTUAL PRODUCAO, FORNECIMENTO, MANIPULACAO E DISTRIBUICAO DE ALIMENTACAO PRONTA (CAFE DA MANHA, B",
+      "contratos": [
+        "13846902000195-2-000302/2026"
+      ],
+      "fornecedores": [
+        "66138855000191"
+      ],
+      "evidencias": {
+        "categoria": "Compras",
+        "z_robusto": 6.43,
+        "mediana_categoria": 62664.08,
+        "tamanho_grupo": 24
+      }
+    },
+    {
+      "regra": "valor_atipico",
+      "severidade": "media",
+      "titulo": "Valor 19x acima do típico",
+      "descricao": "Contrato de R$ 1.202.540,00 com 68.081.230 LILALIZ DOS SANTOS SILVA na categoria 'Compras', cujo valor típico (mediana) é R$ 62.664,08. Objeto: CONTRATACAO DE EMPRESA ESPECIALIZADA PARA FUTURA E EVENTUAL PRODUCAO, FORNECIMENTO, MANIPULACAO E DISTRIBUICAO DE ALIMENTACAO PRONTA (CAFE DA MANHA, B",
+      "contratos": [
+        "13846902000195-2-000345/2026"
+      ],
+      "fornecedores": [
+        "68081230000166"
+      ],
+      "evidencias": {
+        "categoria": "Compras",
+        "z_robusto": 6.92,
+        "mediana_categoria": 62664.08,
+        "tamanho_grupo": 24
+      }
+    },
+    {
+      "regra": "valor_atipico",
+      "severidade": "media",
+      "titulo": "Valor 7x acima do típico",
+      "descricao": "Contrato de R$ 432.540,00 com 66.706.067 IANCA BRENDA LIMA GARCIA na categoria 'Compras', cujo valor típico (mediana) é R$ 62.664,08. Objeto: CONTRATACAO DE EMPRESA ESPECIALIZADA PARA FUTURA E EVENTUAL PRODUCAO, FORNECIMENTO, MANIPULACAO E DISTRIBUICAO DE ALIMENTACAO PRONTA (CAFE DA MANHA, B",
+      "contratos": [
+        "13846902000195-2-000346/2026"
+      ],
+      "fornecedores": [
+        "66706067000154"
+      ],
+      "evidencias": {
+        "categoria": "Compras",
+        "z_robusto": 4.53,
+        "mediana_categoria": 62664.08,
+        "tamanho_grupo": 24
+      }
+    },
+    {
+      "regra": "valor_atipico",
+      "severidade": "media",
+      "titulo": "Valor 13x acima do típico",
+      "descricao": "Contrato de R$ 831.010,32 com CAROLINE GUIMARAES MARTINS LTDA na categoria 'Compras', cujo valor típico (mediana) é R$ 62.664,08. Objeto: CREDENCIAMENTO DE PROFISSIONAIS HABILITADOS CONSTITUIDOSCOMO PESSOA JURIDICA PARA PRESTACAO DE SERVICOS MEDICOS COMPLEMENTARESDESTINADOS AOS USUARIOS ",
+      "contratos": [
+        "13846902000195-2-000354/2026"
+      ],
+      "fornecedores": [
+        "66050050000191"
+      ],
+      "evidencias": {
+        "categoria": "Compras",
+        "z_robusto": 6.06,
+        "mediana_categoria": 62664.08,
+        "tamanho_grupo": 24
+      }
+    },
+    {
+      "regra": "empresa_recente",
+      "severidade": "baixa",
+      "titulo": "MEI com 55 dias de existência ao ser contratada",
+      "descricao": "68.597.462 EDMO FERREIRA GUIMARAES MOTA foi aberta em 14/08/2026 e assinou 1 contrato(s) somando R$ 64.800,00 em menos de 180 dias.",
+      "contratos": [
+        "13846902000195-2-000301/2026"
+      ],
+      "fornecedores": [
+        "68597462000171"
+      ],
+      "evidencias": {
+        "cnpj": "68597462000171",
+        "mei": true,
+        "data_abertura": "2026-08-14",
+        "dias_ate_contrato": 55,
+        "valor_total": 64800.0
+      }
+    },
+    {
+      "regra": "empresa_recente",
+      "severidade": "baixa",
+      "titulo": "MEI com 61 dias de existência ao ser contratada",
+      "descricao": "68.572.165 GENISCLEI LAGE DO BOMFIM foi aberta em 13/08/2026 e assinou 1 contrato(s) somando R$ 81.936,00 em menos de 180 dias.",
+      "contratos": [
+        "13846902000195-2-000305/2026"
+      ],
+      "fornecedores": [
+        "68572165000171"
+      ],
+      "evidencias": {
+        "cnpj": "68572165000171",
+        "mei": true,
+        "data_abertura": "2026-08-13",
+        "dias_ate_contrato": 61,
+        "valor_total": 81936.0
+      }
+    },
+    {
+      "regra": "empresa_recente",
+      "severidade": "baixa",
+      "titulo": "MEI com 127 dias de existência ao ser contratada",
+      "descricao": "67.224.783 MAURICIO COSTA DE JESUS foi aberta em 09/06/2026 e assinou 1 contrato(s) somando R$ 61.184,64 em menos de 180 dias.",
+      "contratos": [
+        "13846902000195-2-000309/2026"
+      ],
+      "fornecedores": [
+        "67224783000168"
+      ],
+      "evidencias": {
+        "cnpj": "67224783000168",
+        "mei": true,
+        "data_abertura": "2026-06-09",
+        "dias_ate_contrato": 127,
+        "valor_total": 61184.64
+      }
+    },
+    {
+      "regra": "empresa_recente",
+      "severidade": "baixa",
+      "titulo": "MEI com 97 dias de existência ao ser contratada",
+      "descricao": "67.917.949 JILVESLAN JESUS DOS SANTOS foi aberta em 09/07/2026 e assinou 1 contrato(s) somando R$ 63.360,00 em menos de 180 dias.",
+      "contratos": [
+        "13846902000195-2-000310/2026"
+      ],
+      "fornecedores": [
+        "67917949000121"
+      ],
+      "evidencias": {
+        "cnpj": "67917949000121",
+        "mei": true,
+        "data_abertura": "2026-07-09",
+        "dias_ate_contrato": 97,
+        "valor_total": 63360.0
+      }
+    },
+    {
+      "regra": "empresa_recente",
+      "severidade": "baixa",
+      "titulo": "MEI com 99 dias de existência ao ser contratada",
+      "descricao": "68.620.305 ELVIRA REIS DA SILVA MENDES FERREIRA foi aberta em 17/08/2026 e assinou 2 contrato(s) somando R$ 16.000,00 em menos de 180 dias.",
+      "contratos": [
+        "13846902000195-2-000335/2026",
+        "13846902000195-2-000340/2026"
+      ],
+      "fornecedores": [
+        "68620305000130"
+      ],
+      "evidencias": {
+        "cnpj": "68620305000130",
+        "mei": true,
+        "data_abertura": "2026-08-17",
+        "dias_ate_contrato": 99,
+        "valor_total": 16000.0
+      }
+    },
+    {
+      "regra": "empresa_recente",
+      "severidade": "baixa",
+      "titulo": "MEI com 117 dias de existência ao ser contratada",
+      "descricao": "68.081.230 LILALIZ DOS SANTOS SILVA foi aberta em 17/07/2026 e assinou 1 contrato(s) somando R$ 1.202.540,00 em menos de 180 dias.",
+      "contratos": [
+        "13846902000195-2-000345/2026"
+      ],
+      "fornecedores": [
+        "68081230000166"
+      ],
+      "evidencias": {
+        "cnpj": "68081230000166",
+        "mei": true,
+        "data_abertura": "2026-07-17",
+        "dias_ate_contrato": 117,
+        "valor_total": 1202540.0
+      }
+    }
+  ],
+  "ranking": [
+    {
+      "documento": "68081230000166",
+      "nome": "68.081.230 LILALIZ DOS SANTOS SILVA",
+      "pontos": 15,
+      "regras": [
+        "empresa_recente",
+        "mei_acima_do_limite",
+        "valor_atipico"
+      ],
+      "alertas": 3,
+      "valor_contratado": 1202540.0
+    },
+    {
+      "documento": "66138855000191",
+      "nome": "66.138.855 ANNA BEATRIZ REIS DOS REIS",
+      "pontos": 11,
+      "regras": [
+        "mei_acima_do_limite",
+        "valor_atipico"
+      ],
+      "alertas": 2,
+      "valor_contratado": 975540.0
+    },
+    {
+      "documento": "66050050000191",
+      "nome": "CAROLINE GUIMARAES MARTINS LTDA",
+      "pontos": 11,
+      "regras": [
+        "capital_incompativel",
+        "valor_atipico"
+      ],
+      "alertas": 2,
+      "valor_contratado": 831010.32
+    },
+    {
+      "documento": "66706067000154",
+      "nome": "66.706.067 IANCA BRENDA LIMA GARCIA",
+      "pontos": 11,
+      "regras": [
+        "mei_acima_do_limite",
+        "valor_atipico"
+      ],
+      "alertas": 2,
+      "valor_contratado": 432540.0
+    },
+    {
+      "documento": "68572165000171",
+      "nome": "68.572.165 GENISCLEI LAGE DO BOMFIM",
+      "pontos": 7,
+      "regras": [
+        "empresa_recente",
+        "mei_acima_do_limite"
+      ],
+      "alertas": 2,
+      "valor_contratado": 81936.0
+    },
+    {
+      "documento": "67592651000199",
+      "nome": "XAVIER MEDICINA E SAUDE LTDA",
+      "pontos": 3,
+      "regras": [
+        "empresa_recente"
+      ],
+      "alertas": 1,
+      "valor_contratado": 134395.2
+    },
+    {
+      "documento": "39355978000101",
+      "nome": "39.355.978 EDSON MARTINS DOS SANTOS",
+      "pontos": 3,
+      "regras": [
+        "mei_acima_do_limite"
+      ],
+      "alertas": 1,
+      "valor_contratado": 81936.0
+    },
+    {
+      "documento": "69106226000178",
+      "nome": "DELUNNA SERVICOS BIOMEDICOS LTDA",
+      "pontos": 3,
+      "regras": [
+        "empresa_recente"
+      ],
+      "alertas": 1,
+      "valor_contratado": 46992.0
+    },
+    {
+      "documento": "68597462000171",
+      "nome": "68.597.462 EDMO FERREIRA GUIMARAES MOTA",
+      "pontos": 1,
+      "regras": [
+        "empresa_recente"
+      ],
+      "alertas": 1,
+      "valor_contratado": 64800.0
+    },
+    {
+      "documento": "67917949000121",
+      "nome": "67.917.949 JILVESLAN JESUS DOS SANTOS",
+      "pontos": 1,
+      "regras": [
+        "empresa_recente"
+      ],
+      "alertas": 1,
+      "valor_contratado": 63360.0
+    },
+    {
+      "documento": "67224783000168",
+      "nome": "67.224.783 MAURICIO COSTA DE JESUS",
+      "pontos": 1,
+      "regras": [
+        "empresa_recente"
+      ],
+      "alertas": 1,
+      "valor_contratado": 61184.64
+    },
+    {
+      "documento": "68620305000130",
+      "nome": "68.620.305 ELVIRA REIS DA SILVA MENDES FERREIRA",
+      "pontos": 1,
+      "regras": [
+        "empresa_recente"
+      ],
+      "alertas": 1,
+      "valor_contratado": 16000.0
+    }
+  ],
+  "grafo": {
+    "nos": [],
+    "arestas": [],
+    "largura": 0.0,
+    "altura": 0.0
+  },
+  "fornecedores_pj": 48,
+  "ia": null,
+  "novos": null,
+  "cnpjs_nao_verificados": [],
+  "lista_sancoes": "2026-12-24",
+  "termos_verificados": 48,
+  "termos_nao_verificados": [],
+  "termos_fora_do_limite": 0,
+  "lista_cmed": null,
+  "diario_oficial": "diário oficial de Itacaré (BA): Querido Diário indisponível",
+  "aviso": "Alertas são indícios estatísticos e cadastrais, não provas de irregularidade. Sempre confira os documentos originais antes de tirar conclusões."
+}
